@@ -3,6 +3,10 @@ package il.ac.tau.cs.software1.bigram;
 import java.io.IOException;
 import java.util.Locale;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
     public static final String VOC_FILE_SUFFIX = ".voc";
@@ -79,8 +83,43 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        String[] voc = new String[MAX_VOCABULARY_SIZE];
+        int cur = 0;
+        File file = new File(fileName);
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+
+        String line;
+        while((line = reader.readLine()) != null && cur < MAX_VOCABULARY_SIZE){
+            line = line.trim();
+            if (!line.isEmpty())
+            {
+                String[] tokens = line.split("\\s+");
+                String word;
+                for(int i = 0; i < tokens.length && cur < MAX_VOCABULARY_SIZE; i++){
+                    word = normalizeWord(tokens[i]);
+                    if(word != null){
+                        boolean found = false;
+                        for (int j = 0; j<cur; j++){
+                            if(word.equals(voc[j])){
+                                found = true;
+                                j = cur;
+                            }
+                        }
+                        if (!found) {
+                            voc[cur] = word;
+                            cur += 1;
+                        }
+                    }
+                }
+
+            }
+        }
+        reader.close();
+        String[] result = new String[cur];
+        for (int i = 0; i < cur; i++) {
+            result[i] = voc[i];
+        }
+        return result;
     }
 
     /*
