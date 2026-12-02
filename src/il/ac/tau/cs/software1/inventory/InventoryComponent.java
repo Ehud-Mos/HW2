@@ -6,6 +6,8 @@ import il.ac.tau.cs.software1.math.Vector2;
 /*
  * A component that gives its owner an Inventory with a weight limit (Question 7).
  */
+
+
 public class InventoryComponent implements IComponent {
 
 	// Collected objects are not destroyed. They are moved here, far outside of the screen.
@@ -13,26 +15,23 @@ public class InventoryComponent implements IComponent {
 
 	private static final float INITIAL_MAX_WEIGHT = 10.0f;
 
-	// TODO: add the fields:
-	//       - an Inventory, initialized to a new NaiveInventory
-	//       - a float maxWeight, initialized to INITIAL_MAX_WEIGHT
+
+	private Inventory inventory = new NaiveInventory();
+	private float maxWeight = INITIAL_MAX_WEIGHT;
 
 	public Inventory getInventory() {
-		// TODO: implement
-		return null;
+		return this.inventory;
 	}
 
 	public Vector2 getInventoryPosition() {
-		// TODO: implement (return the constant)
-		return null;
+		return INVENTORY_POSITION;
 	}
 
 	public float getMaxWeight() {
-		// TODO: implement
-		return 0.f;
+		return this.maxWeight;
 	}
 
 	public void setMaxWeight(float maxWeight) {
-		// TODO: implement
+		this.maxWeight = maxWeight;
 	}
 }
